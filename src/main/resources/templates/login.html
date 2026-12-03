@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Iniciar sesión')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('login')}"></header>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card tarjeta-formulario shadow">
+                <div class="card-body p-4 p-lg-5">
+                    <h1 class="titulo-seccion h3 text-center mb-1">Iniciar sesión</h1>
+                    <p class="text-center text-secondary mb-4">Entra para reservar o administrar el cine.</p>
+
+                    <div th:replace="~{plantilla :: mensajes}"></div>
+
+                    <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                        <i class="bi bi-x-circle me-1"></i> Correo o contraseña incorrectos.
+                    </div>
+                    <div th:if="${param.inactiva}" class="alert alert-warning" role="alert">
+                        <i class="bi bi-slash-circle me-1"></i> Esta cuenta está desactivada. Comuníquese con la administración.
+                    </div>
+                    <div th:if="${param.salida}" class="alert alert-info" role="alert">
+                        <i class="bi bi-door-closed me-1"></i> Cerró sesión correctamente.
+                    </div>
+
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <input type="email" id="email" name="email" class="form-control" required autofocus
+                                   autocomplete="username" placeholder="nombre@correo.com">
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" id="password" name="password" class="form-control" required
+                                   autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="btn btn-kratos w-100 py-2">
+                            <i class="bi bi-box-arrow-in-right"></i> Ingresar
+                        </button>
+                    </form>
+
+                    <p class="text-center small mt-4 mb-0">
+                        ¿No tiene cuenta? <a th:href="@{/registro}">Regístrese aquí</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

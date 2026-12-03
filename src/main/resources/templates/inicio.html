@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{plantilla :: head('Inicio')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('inicio')}"></header>
+
+<main>
+    <section class="portada py-5">
+        <div class="container py-lg-4">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <p class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.2em" th:text="#{marca.lema}">Lema</p>
+                    <h1 class="display-5 fw-bold mb-3" th:text="#{inicio.titulo}">Título</h1>
+                    <p class="lead text-light-emphasis mb-4" th:text="#{inicio.subtitulo}">Subtítulo</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a th:href="@{/cartelera}" class="btn btn-oro btn-lg"><i class="bi bi-film me-1"></i> Ver cartelera</a>
+                        <a sec:authorize="isAnonymous()" th:href="@{/registro}" class="btn btn-outline-light btn-lg">Crear cuenta</a>
+                        <a sec:authorize="hasRole('USUARIO')" th:href="@{/reservas}" class="btn btn-outline-light btn-lg">Mis reservas</a>
+                        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" class="btn btn-outline-light btn-lg">Ir al panel</a>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <h2 class="h5 text-uppercase mb-2" style="color:var(--kratos-oro)" th:text="#{inicio.trailer.titulo}">Tráiler</h2>
+                    <div class="marco-trailer ratio ratio-16x9">
+                        <iframe th:src="@{/media/trailer.html}" title="Tráiler de la temporada de Cine Kratos"
+                                loading="lazy" allowfullscreen></iframe>
+                    </div>
+                    <p class="small text-secondary mt-2 mb-0" th:text="#{inicio.trailer.descripcion}">Descripción</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+            <h2 class="titulo-seccion h3 mb-0" th:text="#{inicio.destacadas}">Próximas funciones</h2>
+            <a th:href="@{/cartelera}" class="btn btn-link text-decoration-none">Ver todas <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(destacadas)}" class="alert alert-secondary">
+            Por ahora no hay funciones programadas. ¡Vuelve pronto!
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4" th:each="f : ${destacadas}">
+                <div class="card tarjeta-funcion shadow-sm h-100">
+                    <div class="poster"><h5 th:text="${f.pelicula.titulo}">Película</h5></div>
+                    <div class="card-body">
+                        <span class="badge etiqueta-genero mb-2" th:text="${f.pelicula.genero}">Género</span>
+                        <p class="mb-1"><i class="bi bi-calendar3 me-1"></i>
+                            <span th:text="${#temporals.format(f.fechaHora, 'EEEE d MMM · hh:mm a')}">fecha</span></p>
+                        <p class="mb-0 text-secondary"><i class="bi bi-door-open me-1"></i><span th:text="${f.sala}">Sala</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container pb-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card tarjeta-beneficio shadow-sm h-100 p-3">
+                    <i class="bi bi-lightning-charge"></i>
+                    <h3 class="h5 mt-2" th:text="#{inicio.beneficio1.titulo}">Beneficio</h3>
+                    <p class="mb-0 text-secondary" th:text="#{inicio.beneficio1.texto}">Texto</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card tarjeta-beneficio shadow-sm h-100 p-3">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <h3 class="h5 mt-2" th:text="#{inicio.beneficio2.titulo}">Beneficio</h3>
+                    <p class="mb-0 text-secondary" th:text="#{inicio.beneficio2.texto}">Texto</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card tarjeta-beneficio shadow-sm h-100 p-3">
+                    <i class="bi bi-speaker"></i>
+                    <h3 class="h5 mt-2" th:text="#{inicio.beneficio3.titulo}">Beneficio</h3>
+                    <p class="mb-0 text-secondary" th:text="#{inicio.beneficio3.texto}">Texto</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

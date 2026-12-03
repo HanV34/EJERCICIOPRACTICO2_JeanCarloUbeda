@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Mis reservas')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('reservas')}"></header>
+
+<main class="container py-4">
+    <div class="encabezado-pagina d-flex flex-wrap justify-content-between align-items-end gap-2">
+        <div>
+            <h1 class="titulo-seccion h2 mb-1"><i class="bi bi-ticket-perforated"></i> Mis reservas</h1>
+            <p class="text-secondary mb-0">Consulte sus entradas y cancele las que ya no necesite antes de la función.</p>
+        </div>
+        <a th:href="@{/cartelera}" class="btn btn-kratos"><i class="bi bi-plus-lg"></i> Nueva reserva</a>
+    </div>
+
+    <div th:replace="~{plantilla :: mensajes}"></div>
+
+    <div th:if="${#lists.isEmpty(reservas)}" class="text-center py-5">
+        <i class="bi bi-ticket display-4 text-secondary"></i>
+        <p class="lead mt-3">Todavía no tiene reservas.</p>
+        <a th:href="@{/cartelera}" class="btn btn-outline-dark">Explorar la cartelera</a>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded" th:unless="${#lists.isEmpty(reservas)}">
+        <table class="table table-hover align-middle mb-0 bg-white">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Película</th>
+                <th>Función</th>
+                <th>Sala</th>
+                <th class="text-center">Entradas</th>
+                <th class="text-end">Total</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${reservas}" th:classappend="${!r.confirmada} ? 'fila-inactiva'">
+                <td th:text="${r.id}">1</td>
+                <td class="fw-semibold" th:text="${r.funcion.pelicula.titulo}">Película</td>
+                <td th:text="${#temporals.format(r.funcion.fechaHora, 'dd/MM/yyyy hh:mm a')}">fecha</td>
+                <td th:text="${r.funcion.sala}">Sala</td>
+                <td class="text-center" th:text="${r.cantidad}">1</td>
+                <td class="text-end" th:text="'₡' + ${#numbers.formatDecimal(r.total, 1, 'POINT', 2, 'COMMA')}">₡0</td>
+                <td>
+                    <span th:if="${r.confirmada and !r.funcion.yaInicio()}" class="badge text-bg-success">CONFIRMADA</span>
+                    <span th:if="${r.confirmada and r.funcion.yaInicio()}" class="badge text-bg-secondary">CONFIRMADA · finalizada</span>
+                    <span th:if="${!r.confirmada}" class="badge text-bg-danger">CANCELADA</span>
+                </td>
+                <td class="text-end text-nowrap">
+                    <a th:href="@{/reservas/{id}(id=${r.id})}" class="btn btn-sm btn-outline-dark" title="Ver detalle">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                    <form th:if="${r.cancelable}" th:action="@{/reservas/{id}/cancelar(id=${r.id})}" method="post" class="d-inline"
+                          th:attr="data-confirmar='¿Cancelar la reserva #' + ${r.id} + ' de ' + ${r.cantidad} + ' entrada(s)? El cupo quedará libre.'">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Cancelar reserva">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Registro')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('registro')}"></header>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card tarjeta-formulario shadow">
+                <div class="card-body p-4 p-lg-5">
+                    <h1 class="titulo-seccion h3 text-center mb-1">Crear cuenta</h1>
+                    <p class="text-center text-secondary mb-4">Regístrese para reservar entradas y gestionar sus reservas.</p>
+
+                    <form th:action="@{/registro}" th:object="${registroForm}" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre completo</label>
+                            <input type="text" id="nombre" th:field="*{nombre}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'" maxlength="150">
+                            <div class="invalid-feedback" th:errors="*{nombre}">Error</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <input type="email" id="email" th:field="*{email}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'" maxlength="200">
+                            <div class="invalid-feedback" th:errors="*{email}">Error</div>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6">
+                                <label for="password" class="form-label">Contraseña</label>
+                                <input type="password" id="password" th:field="*{password}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'" autocomplete="new-password">
+                                <div class="invalid-feedback" th:errors="*{password}">Error</div>
+                                <div class="form-text">Mínimo 8 caracteres.</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="confirmarPassword" class="form-label">Confirmar contraseña</label>
+                                <input type="password" id="confirmarPassword" th:field="*{confirmarPassword}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('confirmarPassword')} ? 'is-invalid'" autocomplete="new-password">
+                                <div class="invalid-feedback" th:errors="*{confirmarPassword}">Error</div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-kratos w-100 py-2"><i class="bi bi-person-plus"></i> Registrarme</button>
+                    </form>
+
+                    <p class="text-center small mt-4 mb-0">
+                        ¿Ya tiene cuenta? <a th:href="@{/login}">Inicie sesión</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

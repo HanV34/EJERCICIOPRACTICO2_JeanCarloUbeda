@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head(${funcion.id == null ? 'Nueva función' : 'Editar función'})}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('admin')}"></header>
+
+<main class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/admin}">Panel</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/admin/funciones}">Funciones</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="${funcion.id == null ? 'Nueva' : 'Editar'}">Nueva</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card tarjeta-formulario shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="titulo-seccion h3 mb-4" th:text="${funcion.id == null ? 'Nueva función' : 'Editar función'}">Función</h1>
+
+                    <form th:action="@{/admin/funciones/guardar}" th:object="${funcion}" method="post" novalidate>
+                        <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            <span th:each="e : ${#fields.globalErrors()}" th:text="${e}">Error</span>
+                        </div>
+                        <div th:if="${tieneReservas}" class="alert alert-info small">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Esta función tiene reservas: no se puede cambiar la película y la capacidad no puede quedar por debajo de las entradas confirmadas.
+                        </div>
+
+                        <input type="hidden" th:field="*{id}">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="pelicula" class="form-label">Película</label>
+                                <select id="pelicula" th:field="*{pelicula.id}" class="form-select"
+                                        th:classappend="${#fields.hasErrors('pelicula.id')} ? 'is-invalid'">
+                                    <option value="">Seleccione una película…</option>
+                                    <option th:each="p : ${peliculas}" th:value="${p.id}"
+                                            th:text="${p.titulo} + ' (' + ${p.genero} + ')' + (${p.activa} ? '' : ' — inactiva')">Película</option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{pelicula.id}">Error</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="sala" class="form-label">Sala</label>
+                                <input type="text" id="sala" th:field="*{sala}" class="form-control" maxlength="50"
+                                       list="listaSalas" placeholder="Ej.: Sala 1"
+                                       th:classappend="${#fields.hasErrors('sala')} ? 'is-invalid'">
+                                <datalist id="listaSalas">
+                                    <option value="Sala 1"></option>
+                                    <option value="Sala 2"></option>
+                                    <option value="Sala 3"></option>
+                                    <option value="Sala Olimpo"></option>
+                                    <option value="Sala Esparta"></option>
+                                </datalist>
+                                <div class="invalid-feedback" th:errors="*{sala}">Error</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fechaHora" class="form-label">Fecha y hora</label>
+                                <input type="datetime-local" id="fechaHora" th:field="*{fechaHora}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('fechaHora')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{fechaHora}">Error</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="precio" class="form-label">Precio (₡)</label>
+                                <input type="number" id="precio" th:field="*{precio}" class="form-control" min="0" step="0.01"
+                                       th:classappend="${#fields.hasErrors('precio')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{precio}">Error</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="capacidad" class="form-label">Capacidad</label>
+                                <input type="number" id="capacidad" th:field="*{capacidad}" class="form-control" min="1" max="1000"
+                                       th:classappend="${#fields.hasErrors('capacidad')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{capacidad}">Error</div>
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" role="switch" th:field="*{activa}" id="activa">
+                                    <label class="form-check-label" for="activa">Activa</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-kratos"><i class="bi bi-save"></i> Guardar</button>
+                            <a th:href="@{/admin/funciones}" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

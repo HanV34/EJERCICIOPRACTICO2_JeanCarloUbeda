@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{plantilla :: head('Acceso denegado')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('error')}"></header>
+
+<main class="container py-5 text-center">
+    <i class="bi bi-shield-x display-1 text-danger"></i>
+    <h1 class="titulo-seccion h2 mt-3">Acceso denegado</h1>
+    <p class="text-secondary mb-4">Su cuenta no tiene permiso para entrar a esta sección.</p>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" class="btn btn-kratos">Ir al panel</a>
+    <a sec:authorize="hasRole('USUARIO')" th:href="@{/cartelera}" class="btn btn-kratos">Ir a la cartelera</a>
+    <a th:href="@{/}" class="btn btn-outline-dark ms-2">Inicio</a>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

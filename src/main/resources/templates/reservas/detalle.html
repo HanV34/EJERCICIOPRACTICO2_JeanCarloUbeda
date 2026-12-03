@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Detalle de reserva')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('reservas')}"></header>
+
+<main class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/reservas}">Mis reservas</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="'Reserva #' + ${reserva.id}">Reserva</li>
+        </ol>
+    </nav>
+
+    <div th:replace="~{plantilla :: mensajes}"></div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card tarjeta-formulario shadow">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <p class="text-secondary small mb-1" th:text="'Reserva #' + ${reserva.id}">Reserva</p>
+                            <h1 class="titulo-seccion h3 mb-0" th:text="${reserva.funcion.pelicula.titulo}">Película</h1>
+                        </div>
+                        <span th:if="${reserva.confirmada}" class="badge text-bg-success fs-6">CONFIRMADA</span>
+                        <span th:unless="${reserva.confirmada}" class="badge text-bg-danger fs-6">CANCELADA</span>
+                    </div>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Función</dt>
+                        <dd class="col-sm-8 text-capitalize" th:text="${#temporals.format(reserva.funcion.fechaHora, 'EEEE d MMMM yyyy · hh:mm a')}">fecha</dd>
+                        <dt class="col-sm-4">Sala</dt>
+                        <dd class="col-sm-8" th:text="${reserva.funcion.sala}">Sala</dd>
+                        <dt class="col-sm-4">Entradas</dt>
+                        <dd class="col-sm-8" th:text="${reserva.cantidad}">1</dd>
+                        <dt class="col-sm-4">Precio unitario</dt>
+                        <dd class="col-sm-8" th:text="'₡' + ${#numbers.formatDecimal(reserva.funcion.precio, 1, 'POINT', 2, 'COMMA')}">₡0</dd>
+                        <dt class="col-sm-4">Total</dt>
+                        <dd class="col-sm-8 precio" th:text="'₡' + ${#numbers.formatDecimal(reserva.total, 1, 'POINT', 2, 'COMMA')}">₡0</dd>
+                        <dt class="col-sm-4">Reservada el</dt>
+                        <dd class="col-sm-8" th:text="${#temporals.format(reserva.fechaCreacion, 'dd/MM/yyyy hh:mm a')}">fecha</dd>
+                    </dl>
+
+                    <div class="alert alert-light border mt-3 mb-0" th:if="${reserva.confirmada and reserva.funcion.yaInicio()}">
+                        La función ya comenzó, por lo que esta reserva no se puede cancelar.
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <a th:href="@{/reservas}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+                        <form th:if="${reserva.cancelable}" th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post"
+                              data-confirmar="¿Seguro que desea cancelar esta reserva? El cupo quedará libre para otras personas.">
+                            <button type="submit" class="btn btn-outline-danger"><i class="bi bi-x-circle"></i> Cancelar reserva</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

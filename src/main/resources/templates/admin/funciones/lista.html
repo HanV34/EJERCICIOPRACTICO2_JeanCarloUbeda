@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Funciones')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('admin')}"></header>
+
+<main class="container py-4">
+    <div class="encabezado-pagina d-flex flex-wrap justify-content-between align-items-end gap-2">
+        <div>
+            <h1 class="titulo-seccion h2 mb-1"><i class="bi bi-calendar-event"></i> Funciones</h1>
+            <p class="text-secondary mb-0">Las funciones no se eliminan: se desactivan para conservar su historial de reservas.</p>
+        </div>
+        <a th:href="@{/admin/funciones/nueva}" class="btn btn-kratos"><i class="bi bi-plus-lg"></i> Nueva función</a>
+    </div>
+
+    <div th:replace="~{plantilla :: mensajes}"></div>
+
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover align-middle mb-0 bg-white">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Película</th>
+                <th>Sala</th>
+                <th>Fecha y hora</th>
+                <th class="text-end">Precio</th>
+                <th class="text-center">Disponibles</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(funciones)}">
+                <td colspan="8" class="text-center text-secondary py-4">No hay funciones registradas.</td>
+            </tr>
+            <tr th:each="f : ${funciones}" th:classappend="${!f.activa} ? 'fila-inactiva'">
+                <td th:text="${f.id}">1</td>
+                <td class="fw-semibold">
+                    <span th:text="${f.pelicula.titulo}">Película</span>
+                    <span th:unless="${f.pelicula.activa}" class="badge text-bg-secondary ms-1">película inactiva</span>
+                </td>
+                <td th:text="${f.sala}">Sala</td>
+                <td th:text="${#temporals.format(f.fechaHora, 'dd/MM/yyyy hh:mm a')}">fecha</td>
+                <td class="text-end" th:text="'₡' + ${#numbers.formatDecimal(f.precio, 1, 'POINT', 2, 'COMMA')}">₡0</td>
+                <td class="text-center" th:text="${disponibles[f.id]} + ' / ' + ${f.capacidad}">0 / 0</td>
+                <td>
+                    <span th:if="${f.activa and !f.yaInicio()}" class="badge text-bg-success">Programada</span>
+                    <span th:if="${f.activa and f.yaInicio()}" class="badge text-bg-secondary">Finalizada</span>
+                    <span th:unless="${f.activa}" class="badge text-bg-dark">Inactiva</span>
+                </td>
+                <td class="text-end text-nowrap">
+                    <a th:href="@{/admin/funciones/{id}(id=${f.id})}" class="btn btn-sm btn-outline-dark" title="Consultar"><i class="bi bi-eye"></i></a>
+                    <a th:href="@{/admin/funciones/{id}/editar(id=${f.id})}" class="btn btn-sm btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
+                    <form th:if="${f.activa}" th:action="@{/admin/funciones/{id}/desactivar(id=${f.id})}" method="post" class="d-inline"
+                          data-confirmar="¿Desactivar esta función? Dejará de aparecer en la cartelera y no admitirá reservas nuevas. Su historial se conserva.">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Desactivar"><i class="bi bi-slash-circle"></i></button>
+                    </form>
+                    <form th:unless="${f.activa}" th:action="@{/admin/funciones/{id}/activar(id=${f.id})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-success" title="Activar"><i class="bi bi-check-circle"></i></button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

@@ -1,0 +1,259 @@
+:root {
+    --kratos-rojo: #b3121b;
+    --kratos-rojo-oscuro: #7d0b12;
+    --kratos-oro: #d4a537;
+    --kratos-ceniza: #1b1b1f;
+    --kratos-carbon: #111114;
+    --kratos-piedra: #2a2a30;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #f5f2ec;
+    color: #222;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, .marca-texto, .titulo-seccion {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: .02em;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    background: linear-gradient(90deg, var(--kratos-carbon), var(--kratos-ceniza));
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.marca-texto {
+    color: var(--kratos-oro);
+    font-weight: 800;
+    font-size: 1.3rem;
+}
+
+.marca-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--kratos-rojo);
+    color: #fff;
+    border: 2px solid var(--kratos-oro);
+}
+
+.navbar .nav-link.active {
+    color: var(--kratos-oro) !important;
+    font-weight: 600;
+}
+
+/* Greca griega decorativa */
+.greca {
+    height: 8px;
+    background:
+        repeating-linear-gradient(90deg, var(--kratos-oro) 0 12px, transparent 12px 16px),
+        var(--kratos-rojo-oscuro);
+    opacity: .9;
+}
+
+/* ---------- Botones ---------- */
+.btn-kratos {
+    background: var(--kratos-rojo);
+    border-color: var(--kratos-rojo);
+    color: #fff;
+}
+
+.btn-kratos:hover, .btn-kratos:focus {
+    background: var(--kratos-rojo-oscuro);
+    border-color: var(--kratos-rojo-oscuro);
+    color: #fff;
+}
+
+.btn-oro {
+    background: var(--kratos-oro);
+    border-color: var(--kratos-oro);
+    color: #1b1b1f;
+    font-weight: 600;
+}
+
+.btn-oro:hover {
+    background: #b98d27;
+    color: #111;
+}
+
+/* ---------- Portada ---------- */
+.portada {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(212, 165, 55, .25), transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(179, 18, 27, .45), transparent 45%),
+        linear-gradient(135deg, var(--kratos-carbon), #2b0b0e);
+    color: #fff;
+}
+
+.portada h1 {
+    color: var(--kratos-oro);
+}
+
+.marco-trailer {
+    border: 3px solid var(--kratos-oro);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .45);
+    background: #000;
+}
+
+.marco-trailer iframe {
+    border: 0;
+}
+
+.titulo-seccion {
+    color: var(--kratos-rojo-oscuro);
+    font-weight: 800;
+}
+
+.tarjeta-beneficio {
+    border: 0;
+    border-top: 4px solid var(--kratos-rojo);
+    border-radius: .75rem;
+}
+
+.tarjeta-beneficio i {
+    font-size: 2rem;
+    color: var(--kratos-rojo);
+}
+
+/* ---------- Cartelera ---------- */
+.panel-filtros {
+    background: #fff;
+    border-radius: .75rem;
+    border-left: 5px solid var(--kratos-oro);
+}
+
+.tarjeta-funcion {
+    border: 0;
+    border-radius: .9rem;
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.tarjeta-funcion:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .15) !important;
+}
+
+.poster {
+    height: 150px;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--kratos-rojo-oscuro), var(--kratos-carbon));
+    position: relative;
+}
+
+.poster::after {
+    content: "\F4B6";
+    font-family: "bootstrap-icons";
+    position: absolute;
+    right: 1rem;
+    top: .75rem;
+    font-size: 2.5rem;
+    color: rgba(212, 165, 55, .35);
+}
+
+.poster h5 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 800;
+    margin: 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+}
+
+.etiqueta-genero {
+    background: var(--kratos-oro);
+    color: #1b1b1f;
+}
+
+.precio {
+    color: var(--kratos-rojo);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+/* ---------- Formularios y tarjetas ---------- */
+.tarjeta-formulario {
+    border: 0;
+    border-radius: 1rem;
+    border-top: 5px solid var(--kratos-rojo);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--kratos-oro);
+    box-shadow: 0 0 0 .2rem rgba(212, 165, 55, .25);
+}
+
+.encabezado-pagina {
+    border-bottom: 2px solid rgba(179, 18, 27, .15);
+    padding-bottom: .75rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Administración ---------- */
+.tarjeta-indicador {
+    border: 0;
+    border-radius: .9rem;
+    color: #fff;
+}
+
+.tarjeta-indicador .numero {
+    font-size: 2.2rem;
+    font-weight: 800;
+    font-family: 'Cinzel', Georgia, serif;
+}
+
+.indicador-rojo { background: linear-gradient(135deg, var(--kratos-rojo), var(--kratos-rojo-oscuro)); }
+.indicador-oro { background: linear-gradient(135deg, #c8962a, #8a6516); }
+.indicador-piedra { background: linear-gradient(135deg, #3a3a44, var(--kratos-carbon)); }
+.indicador-verde { background: linear-gradient(135deg, #2f7d4f, #1c4d31); }
+
+.table thead th {
+    background: var(--kratos-ceniza);
+    color: var(--kratos-oro);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.fila-inactiva {
+    opacity: .6;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+    background: var(--kratos-carbon);
+    color: #ddd;
+}
+
+.enlace-pie {
+    color: #ccc;
+    text-decoration: none;
+    margin-bottom: .25rem;
+}
+
+.enlace-pie:hover {
+    color: var(--kratos-oro);
+}
+
+.modal-header {
+    border-bottom: 3px solid var(--kratos-oro);
+}

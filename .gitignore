@@ -1,0 +1,12 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+nbactions.xml
+nb-configuration.xml
+nbproject/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+.env
+application-local.properties

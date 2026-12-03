@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Contacto')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('contacto')}"></header>
+
+<main class="container py-4">
+    <div class="encabezado-pagina">
+        <h1 class="titulo-seccion h2 mb-1"><i class="bi bi-envelope-paper"></i> Contacto</h1>
+        <p class="text-secondary mb-0">¿Dudas, grupos o eventos privados? Escríbanos y le responderemos pronto.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <!-- Confirmación en pantalla después de enviar -->
+            <div th:if="${contactoEnviado}" class="card border-success shadow-sm mb-4">
+                <div class="card-body d-flex gap-3">
+                    <i class="bi bi-check2-circle text-success display-6"></i>
+                    <div>
+                        <h2 class="h5 mb-1">¡Mensaje recibido, <span th:text="${nombreContacto}">nombre</span>!</h2>
+                        <p class="mb-0">
+                            Registramos su consulta sobre "<strong th:text="${asuntoContacto}">asunto</strong>".
+                            Le responderemos a <strong th:text="${emailContacto}">correo</strong> en un plazo de 24 horas hábiles.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card tarjeta-formulario shadow-sm">
+                <div class="card-body p-4">
+                    <form th:action="@{/contacto}" th:object="${contactoForm}" method="post" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nombre" class="form-label">Nombre</label>
+                                <input type="text" id="nombre" th:field="*{nombre}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'" maxlength="100">
+                                <div class="invalid-feedback" th:errors="*{nombre}">Error</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Correo electrónico</label>
+                                <input type="email" id="email" th:field="*{email}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{email}">Error</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="asunto" class="form-label">Asunto</label>
+                                <select id="asunto" th:field="*{asunto}" class="form-select"
+                                        th:classappend="${#fields.hasErrors('asunto')} ? 'is-invalid'">
+                                    <option value="">Seleccione un asunto…</option>
+                                    <option th:each="a : ${asuntos}" th:value="${a}" th:text="${a}">Asunto</option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{asunto}">Error</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="mensaje" class="form-label">Mensaje</label>
+                                <textarea id="mensaje" th:field="*{mensaje}" rows="5" class="form-control"
+                                          th:classappend="${#fields.hasErrors('mensaje')} ? 'is-invalid'" maxlength="1000"></textarea>
+                                <div class="invalid-feedback" th:errors="*{mensaje}">Error</div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-kratos"><i class="bi bi-send"></i> Enviar mensaje</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5 titulo-seccion mb-3">Encuéntrenos</h2>
+                    <p class="mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i><span th:text="#{pie.direccion}">Dirección</span></p>
+                    <p class="mb-2"><i class="bi bi-telephone-fill text-danger me-2"></i><span th:text="#{pie.contacto}">Contacto</span></p>
+                    <p class="mb-4"><i class="bi bi-clock-fill text-danger me-2"></i><span th:text="#{pie.horario}">Horario</span></p>
+                    <h3 class="h6 fw-semibold">Preguntas frecuentes</h3>
+                    <ul class="small text-secondary ps-3 mb-0">
+                        <li>Las reservas se pueden cancelar desde "Mis reservas" antes de que empiece la función.</li>
+                        <li>El pago se realiza en taquilla el día de la función.</li>
+                        <li>Para grupos de más de 20 personas, elija el asunto "Eventos privados y grupos".</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

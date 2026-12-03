@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tráiler de la temporada - Cine Kratos</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    body {
+        font-family: Georgia, 'Times New Roman', serif;
+        color: #f3e6c4;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .pantalla {
+        position: relative; width: 100%; height: 100%;
+        background: radial-gradient(ellipse at center, #3a0a0e 0%, #120405 60%, #000 100%);
+        overflow: hidden;
+    }
+    /* Brasas que suben */
+    .brasa {
+        position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%;
+        background: #ffb347; box-shadow: 0 0 8px 2px #ff6a00;
+        animation: subir linear infinite; opacity: 0;
+    }
+    @keyframes subir {
+        0% { transform: translateY(0) translateX(0); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(-110vh) translateX(30px); opacity: 0; }
+    }
+    /* Franjas de cine */
+    .franja { position: absolute; left: 0; right: 0; height: 9%; background: #000; z-index: 5; }
+    .franja.arriba { top: 0; } .franja.abajo { bottom: 0; }
+    .greca {
+        position: absolute; left: 0; right: 0; height: 6px; z-index: 6;
+        background: repeating-linear-gradient(90deg, #d4a537 0 14px, transparent 14px 20px);
+        opacity: .8;
+    }
+    .greca.arriba { top: 9%; } .greca.abajo { bottom: 9%; }
+
+    .escena {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center; padding: 0 8%;
+        opacity: 0; animation: escena 24s infinite;
+    }
+    .escena:nth-of-type(1) { animation-delay: 0s; }
+    .escena:nth-of-type(2) { animation-delay: 4s; }
+    .escena:nth-of-type(3) { animation-delay: 8s; }
+    .escena:nth-of-type(4) { animation-delay: 12s; }
+    .escena:nth-of-type(5) { animation-delay: 16s; }
+    .escena:nth-of-type(6) { animation-delay: 20s; }
+    @keyframes escena {
+        0% { opacity: 0; transform: scale(1.08); filter: blur(4px); }
+        4% { opacity: 1; transform: scale(1); filter: blur(0); }
+        14% { opacity: 1; transform: scale(.98); }
+        17%, 100% { opacity: 0; transform: scale(.95); }
+    }
+    .pequeno { font-size: clamp(.7rem, 2.2vw, 1.1rem); letter-spacing: .5em; text-transform: uppercase; color: #d4a537; }
+    .grande {
+        font-size: clamp(1.6rem, 7vw, 4.2rem); font-weight: 800; letter-spacing: .08em; margin-top: .4em;
+        background: linear-gradient(180deg, #fff4d1, #d4a537 60%, #8a6516);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        text-shadow: 0 0 30px rgba(212, 165, 55, .25);
+    }
+    .medio { font-size: clamp(1rem, 4vw, 2.2rem); margin-top: .5em; color: #f3e6c4; }
+    .rojo { color: #ff3b3b; }
+    .rayo {
+        width: clamp(40px, 9vw, 90px); height: clamp(40px, 9vw, 90px); margin-bottom: .6em;
+        border-radius: 50%; border: 3px solid #d4a537; background: #b3121b;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 0 30px rgba(179, 18, 27, .8);
+    }
+    .rayo svg { width: 55%; height: 55%; fill: #fff4d1; }
+    .linea { width: 30%; height: 2px; background: linear-gradient(90deg, transparent, #d4a537, transparent); margin: .8em auto; }
+    .destello {
+        position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 4;
+        animation: destello 24s infinite; pointer-events: none;
+    }
+    @keyframes destello {
+        0%, 49.5% { opacity: 0; } 50% { opacity: .35; } 51%, 100% { opacity: 0; }
+    }
+</style>
+</head>
+<body>
+<div class="pantalla">
+    <div class="franja arriba"></div><div class="greca arriba"></div>
+    <div class="franja abajo"></div><div class="greca abajo"></div>
+    <div class="destello"></div>
+    <div id="brasas"></div>
+
+    <section class="escena">
+        <div class="rayo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+        <p class="pequeno">Cine Kratos presenta</p>
+    </section>
+    <section class="escena">
+        <p class="medio">Este diciembre, las salas</p>
+        <p class="grande">ARDERÁN</p>
+    </section>
+    <section class="escena">
+        <p class="pequeno">Aventura</p>
+        <p class="grande">EL BOSQUE DE LUZ</p>
+        <div class="linea"></div>
+        <p class="medio">Una guía. Un bosque luminoso. Ningún camino de regreso.</p>
+    </section>
+    <section class="escena">
+        <p class="pequeno">Comedia</p>
+        <p class="grande">ÚLTIMA FUNCIÓN</p>
+        <div class="linea"></div>
+        <p class="medio">Un cine de barrio. Una noche. <span class="rojo">Cero reembolsos.</span></p>
+    </section>
+    <section class="escena">
+        <p class="medio">Sonido que hace temblar el Olimpo.</p>
+        <p class="medio">Butacas dignas de un dios.</p>
+    </section>
+    <section class="escena">
+        <p class="grande">RESERVA YA</p>
+        <div class="linea"></div>
+        <p class="pequeno">Cine Kratos · Cada función, una épica</p>
+    </section>
+</div>
+<script>
+    // Genera brasas en posiciones y velocidades aleatorias.
+    (function () {
+        var contenedor = document.getElementById('brasas');
+        for (var i = 0; i < 40; i++) {
+            var b = document.createElement('span');
+            b.className = 'brasa';
+            b.style.left = (Math.random() * 100) + '%';
+            b.style.animationDuration = (5 + Math.random() * 7) + 's';
+            b.style.animationDelay = (Math.random() * 8) + 's';
+            var tam = 2 + Math.random() * 4;
+            b.style.width = tam + 'px';
+            b.style.height = tam + 'px';
+            contenedor.appendChild(b);
+        }
+    })();
+</script>
+</body>
+</html>

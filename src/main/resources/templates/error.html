@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Algo salió mal')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('error')}"></header>
+
+<main class="container py-5 text-center">
+    <p class="display-1 fw-bold titulo-seccion mb-0" th:text="${status} ?: 'Error'">404</p>
+    <h1 class="h3 mb-3">Esta escena no estaba en el guion</h1>
+    <p class="text-secondary mb-4" th:text="${mensaje} ?: 'La página que busca no existe o ocurrió un problema inesperado.'">Mensaje</p>
+    <a th:href="@{/}" class="btn btn-kratos"><i class="bi bi-house"></i> Volver al inicio</a>
+    <a th:href="@{/cartelera}" class="btn btn-outline-dark ms-2">Ver cartelera</a>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>

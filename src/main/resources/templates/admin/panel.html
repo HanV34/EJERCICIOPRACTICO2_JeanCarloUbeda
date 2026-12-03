@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla :: head('Panel de administración')}"></head>
+<body>
+<header th:replace="~{plantilla :: encabezado('admin')}"></header>
+
+<main class="container py-4">
+    <div class="encabezado-pagina">
+        <h1 class="titulo-seccion h2 mb-1"><i class="bi bi-speedometer2"></i> Panel de administración</h1>
+        <p class="text-secondary mb-0">Gestione películas, funciones y usuarios del cine.</p>
+    </div>
+
+    <div th:replace="~{plantilla :: mensajes}"></div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card tarjeta-indicador indicador-rojo shadow-sm p-3">
+                <span class="small text-uppercase">Películas activas</span>
+                <span class="numero" th:text="${peliculasActivas}">0</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card tarjeta-indicador indicador-oro shadow-sm p-3">
+                <span class="small text-uppercase">Funciones próximas</span>
+                <span class="numero" th:text="${funcionesProximas}">0</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card tarjeta-indicador indicador-piedra shadow-sm p-3">
+                <span class="small text-uppercase">Usuarios activos</span>
+                <span class="numero" th:text="${usuariosActivos}">0</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card tarjeta-indicador indicador-verde shadow-sm p-3">
+                <span class="small text-uppercase">Reservas confirmadas</span>
+                <span class="numero" th:text="${reservasConfirmadas}">0</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body">
+                    <h2 class="h5"><i class="bi bi-film text-danger me-2"></i>Películas</h2>
+                    <p class="text-secondary small">Catálogo, géneros, duración y sinopsis.</p>
+                    <a th:href="@{/admin/peliculas}" class="btn btn-outline-dark btn-sm">Gestionar</a>
+                    <a th:href="@{/admin/peliculas/nueva}" class="btn btn-kratos btn-sm">Nueva</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body">
+                    <h2 class="h5"><i class="bi bi-calendar-event text-danger me-2"></i>Funciones</h2>
+                    <p class="text-secondary small">Sala, fecha y hora, precio y capacidad.</p>
+                    <a th:href="@{/admin/funciones}" class="btn btn-outline-dark btn-sm">Gestionar</a>
+                    <a th:href="@{/admin/funciones/nueva}" class="btn btn-kratos btn-sm">Nueva</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body">
+                    <h2 class="h5"><i class="bi bi-people text-danger me-2"></i>Usuarios</h2>
+                    <p class="text-secondary small">Cuentas, roles y estado de acceso.</p>
+                    <a th:href="@{/admin/usuarios}" class="btn btn-outline-dark btn-sm">Gestionar</a>
+                    <a th:href="@{/admin/usuarios/nuevo}" class="btn btn-kratos btn-sm">Nuevo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{plantilla :: pie}"></div>
+</body>
+</html>
